@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusBee - Support</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+            line-height: 1.7;
+            color: #1d1d1f;
+            background: #f5f5f7;
+        }
+        .header {
+            background: linear-gradient(135deg, #5C3D0E 0%, #8B6914 100%);
+            color: #fff;
+            text-align: center;
+            padding: 48px 24px 40px;
+        }
+        .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+        .header p { font-size: 15px; opacity: 0.8; }
+        .container { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; }
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .lang-switch a {
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 16px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-switch a:hover, .lang-switch a.active {
+            background: rgba(255,255,255,0.2);
+            border-color: #fff;
+        }
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .contact-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .contact-card h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .contact-card p {
+            font-size: 15px;
+            color: #424245;
+            margin-bottom: 12px;
+        }
+        .contact-card a {
+            color: #06c;
+            text-decoration: none;
+        }
+        .contact-card a:hover { text-decoration: underline; }
+        .email-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #F5A623 0%, #E8912D 100%);
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            margin-top: 8px;
+            transition: transform 0.2s;
+        }
+        .email-btn:hover { transform: scale(1.03); text-decoration: none; }
+
+        .faq-item {
+            border-bottom: 1px solid #e5e5e7;
+            padding: 20px 0;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1d1d1f;
+        }
+        .faq-item p {
+            font-size: 15px;
+            color: #6e6e73;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: #86868b;
+            border-top: 1px solid #d2d2d7;
+            margin-top: 48px;
+        }
+        .footer a { color: #06c; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>FocusBee Support</h1>
+        <p>Help & FAQ</p>
+        <div class="lang-switch">
+            <a onclick="switchLang('zh')" id="btn-zh" class="active">中文</a>
+            <a onclick="switchLang('en')" id="btn-en">EN</a>
+            <a onclick="switchLang('ja')" id="btn-ja">日本語</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Chinese -->
+        <div id="lang-zh" class="section active">
+            <div class="contact-card">
+                <h2>联系我们</h2>
+                <p>如果你在使用 FocusBee 时遇到任何问题，或有功能建议，请通过邮件联系我们，我们会尽快回复。</p>
+                <a href="mailto:douglaswan.dev@gmail.com?subject=FocusBee%20反馈" class="email-btn">发送邮件反馈</a>
+            </div>
+
+            <div class="contact-card">
+                <h2>常见问题</h2>
+
+                <div class="faq-item">
+                    <h3>如何使用环境音？</h3>
+                    <p>在计时器页面点击音符图标打开环境音混合器。FocusBee 提供 12 种高品质环境音（雨声、咖啡馆、森林、海浪等），你可以同时开启多个音效并分别调节音量，打造你的专属专注音景。环境音在后台也能持续播放。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Live Activity 不显示怎么办？</h3>
+                    <p>请确认以下几点：1) 设备运行 iOS 16.1 或更高版本；2) 前往"设置" > "FocusBee"，确认"Live Activity"权限已开启；3) 确认你没有在"设置" > "面容 ID 与密码" > "锁定时允许访问"中关闭 Live Activity。如果仍有问题，尝试重启设备。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>如何自定义计时器时长？</h3>
+                    <p>免费版使用经典 25 分钟专注 + 5 分钟休息。升级 Premium 后，你可以自由设置专注和休息时长（1-120 分钟），以及长休息时长和循环数。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>如何恢复购买？</h3>
+                    <p>打开 FocusBee 的"设置"页面，点击"恢复购买"按钮。确保你使用的是购买时的同一 Apple ID。如果恢复失败，请检查网络连接后重试。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>HealthKit 数据如何使用？</h3>
+                    <p>FocusBee 可以将你的专注时间记录为 Apple 健康中的"正念时段"。在设置中开启 HealthKit 集成即可。所有数据仅在设备本地处理，不会上传到任何服务器。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>应用需要网络连接吗？</h3>
+                    <p>不需要。FocusBee 的核心功能（计时器、环境音、习惯追踪）完全离线可用。只有订阅验证和恢复购买时需要网络。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- English -->
+        <div id="lang-en" class="section">
+            <div class="contact-card">
+                <h2>Contact Us</h2>
+                <p>If you encounter any issues while using FocusBee, or have feature suggestions, please contact us via email. We'll respond as soon as possible.</p>
+                <a href="mailto:douglaswan.dev@gmail.com?subject=FocusBee%20Feedback" class="email-btn">Send Email Feedback</a>
+            </div>
+
+            <div class="contact-card">
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <h3>How do I use ambient sounds?</h3>
+                    <p>Tap the music note icon on the timer page to open the ambient sound mixer. FocusBee offers 12 high-quality ambient sounds (Rain, Cafe, Forest, Ocean, etc.). You can enable multiple sounds simultaneously and adjust each volume individually to create your perfect focus soundscape. Ambient sounds continue playing in the background.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Live Activity is not showing up?</h3>
+                    <p>Please check the following: 1) Your device runs iOS 16.1 or later; 2) Go to Settings > FocusBee and make sure "Live Activity" permission is enabled; 3) Confirm Live Activity is not disabled in Settings > Face ID & Passcode > Allow Access When Locked. If the issue persists, try restarting your device.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How do I customize timer durations?</h3>
+                    <p>The free version uses the classic 25-minute focus + 5-minute break. With Premium, you can freely set focus and break durations (1-120 minutes), as well as long break duration and cycle count.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How do I restore purchases?</h3>
+                    <p>Open FocusBee's Settings page and tap "Restore Purchases". Make sure you're using the same Apple ID that was used for the original purchase. If restoration fails, check your network connection and try again.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How is HealthKit data used?</h3>
+                    <p>FocusBee can record your focus time as "Mindful Minutes" in Apple Health. Enable HealthKit integration in Settings. All data is processed locally on your device and is never uploaded to any server.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Does the app require an internet connection?</h3>
+                    <p>No. FocusBee's core features (timer, ambient sounds, habit tracking) work fully offline. Network access is only needed for subscription verification and purchase restoration.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Japanese -->
+        <div id="lang-ja" class="section">
+            <div class="contact-card">
+                <h2>お問い合わせ</h2>
+                <p>FocusBee のご利用中に問題が発生した場合や、機能に関するご要望がございましたら、メールにてお問い合わせください。できるだけ早くご返信いたします。</p>
+                <a href="mailto:douglaswan.dev@gmail.com?subject=FocusBee%20フィードバック" class="email-btn">メールでフィードバックを送信</a>
+            </div>
+
+            <div class="contact-card">
+                <h2>よくある質問</h2>
+
+                <div class="faq-item">
+                    <h3>環境音はどう使いますか？</h3>
+                    <p>タイマーページの音符アイコンをタップして環境音ミキサーを開きます。FocusBeeは12種類の高品質環境音（雨、カフェ、森林、海など）を提供しています。複数の音を同時に有効にし、それぞれの音量を個別に調整して理想の集中サウンドを作れます。環境音はバックグラウンドでも再生し続けます。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Live Activityが表示されません</h3>
+                    <p>以下をご確認ください：1) デバイスがiOS 16.1以降で動作していること、2)「設定」>「FocusBee」で「Live Activity」の権限が有効になっていること、3)「設定」>「Face IDとパスコード」>「ロック中にアクセスを許可」でLive Activityが無効になっていないこと。問題が解決しない場合は、デバイスを再起動してみてください。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>タイマーの時間をカスタマイズするには？</h3>
+                    <p>無料版ではクラシックな25分集中＋5分休憩を使用します。Premiumにアップグレードすると、集中時間と休憩時間（1〜120分）、ロングブレイクの時間、サイクル数を自由に設定できます。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>購入を復元するには？</h3>
+                    <p>FocusBeeの「設定」ページを開き、「購入を復元」ボタンをタップしてください。元の購入に使用したのと同じApple IDを使用していることを確認してください。復元に失敗した場合は、ネットワーク接続を確認してから再試行してください。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>HealthKitデータはどのように使われますか？</h3>
+                    <p>FocusBeeは集中時間をAppleヘルスの「マインドフル時間」として記録できます。設定でHealthKit連携を有効にしてください。すべてのデータはデバイス上でローカルに処理され、サーバーにアップロードされることはありません。</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>アプリにインターネット接続は必要ですか？</h3>
+                    <p>いいえ。FocusBeeのコア機能（タイマー、環境音、習慣トラッキング）は完全にオフラインで動作します。ネットワーク接続が必要なのは、サブスクリプションの確認と購入の復元のみです。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><a href="index.html">Home</a> &nbsp;|&nbsp; <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Use</a> &nbsp;|&nbsp; <a href="mailto:douglaswan.dev@gmail.com">Contact</a></p>
+            <p style="margin-top: 12px;">&copy; 2026 FocusBee. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.lang-switch a').forEach(a => a.classList.remove('active'));
+            document.getElementById('lang-' + lang).classList.add('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+            localStorage.setItem('fb-lang', lang);
+        }
+        (function() {
+            var saved = localStorage.getItem('fb-lang');
+            if (saved && document.getElementById('lang-' + saved)) { switchLang(saved); return; }
+            var b = (navigator.language || '').toLowerCase();
+            if (b.startsWith('zh')) switchLang('zh');
+            else if (b.startsWith('ja')) switchLang('ja');
+            else switchLang('en');
+        })();
+    </script>
+</body>
+</html>

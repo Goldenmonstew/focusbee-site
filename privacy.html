@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusBee - Privacy Policy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+            line-height: 1.7;
+            color: #1d1d1f;
+            background: #f5f5f7;
+            padding: 0;
+        }
+        .header {
+            background: linear-gradient(135deg, #5C3D0E 0%, #8B6914 100%);
+            color: #fff;
+            text-align: center;
+            padding: 48px 24px 40px;
+        }
+        .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .header p { font-size: 15px; opacity: 0.8; }
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .lang-switch a {
+            color: #fff;
+            text-decoration: none;
+            padding: 6px 16px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-switch a:hover, .lang-switch a.active {
+            background: rgba(255,255,255,0.2);
+            border-color: #fff;
+        }
+        .container { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .date { font-size: 14px; color: #86868b; margin-bottom: 32px; }
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 32px 0 12px;
+            color: #1d1d1f;
+        }
+        h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 24px 0 8px;
+            color: #1d1d1f;
+        }
+        p, li { font-size: 15px; color: #424245; margin-bottom: 8px; }
+        ul { padding-left: 20px; margin-bottom: 16px; }
+        li { margin-bottom: 4px; }
+        strong { color: #1d1d1f; }
+        .highlight {
+            background: #FFF8E1;
+            border-left: 3px solid #F5A623;
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+        .no-collect { color: #d32f2f; }
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: #86868b;
+            border-top: 1px solid #d2d2d7;
+            margin-top: 48px;
+        }
+        .footer a { color: #06c; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>FocusBee</h1>
+        <p>Privacy Policy / 隐私政策 / プライバシーポリシー</p>
+        <div class="lang-switch">
+            <a href="#" onclick="switchLang('zh')" id="btn-zh" class="active">中文</a>
+            <a href="#" onclick="switchLang('en')" id="btn-en">EN</a>
+            <a href="#" onclick="switchLang('ja')" id="btn-ja">日本語</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Chinese -->
+        <div id="lang-zh" class="section active">
+            <p class="date">最后更新：2026年3月18日 | 生效日期：2026年3月18日</p>
+
+            <h2>1. 引言</h2>
+            <p>欢迎使用 FocusBee（以下简称"本应用"）。我们非常重视您的隐私和个人信息保护。本隐私政策旨在帮助您了解我们如何收集、使用、存储和保护您的信息。</p>
+            <p><strong>开发者：</strong>Douglas Wan（douglaswan.dev@gmail.com）</p>
+
+            <h2>2. 信息收集</h2>
+
+            <h3>2.1 本地存储的数据</h3>
+            <p>FocusBee 在您的设备上本地存储以下数据：</p>
+            <ul>
+                <li><strong>专注记录：</strong>番茄钟会话的时间戳、时长、完成状态</li>
+                <li><strong>习惯数据：</strong>您设定的习惯目标和每日完成记录</li>
+                <li><strong>应用设置：</strong>计时器时长偏好、环境音配置、语言选择等</li>
+                <li><strong>任务数据：</strong>您创建的待办任务信息</li>
+            </ul>
+
+            <h3>2.2 HealthKit 数据</h3>
+            <ul>
+                <li>经您授权后，FocusBee 会将专注时间记录为 Apple 健康中的正念时段</li>
+                <li>HealthKit 数据<strong>仅在设备本地处理</strong>，不会上传到任何服务器</li>
+                <li>您可以随时在系统设置中撤销 HealthKit 访问权限</li>
+            </ul>
+
+            <h3>2.3 我们不收集的信息</h3>
+            <div class="highlight">
+                <p><strong>FocusBee 不收集、不存储、不传输任何用户个人数据到我们的服务器。</strong></p>
+            </div>
+            <ul>
+                <li class="no-collect">&#10006; 不收集您的姓名、电话号码、电子邮件</li>
+                <li class="no-collect">&#10006; 不收集设备唯一标识符（IDFA/IDFV）</li>
+                <li class="no-collect">&#10006; 不追踪用户行为或使用分析</li>
+                <li class="no-collect">&#10006; 不使用任何第三方分析或广告 SDK</li>
+                <li class="no-collect">&#10006; 不向第三方共享任何数据</li>
+            </ul>
+
+            <h2>3. 数据存储与安全</h2>
+            <p>所有数据均存储在您的设备本地，使用 iOS 系统的沙盒和数据保护机制。我们不运营任何服务器来存储您的数据。</p>
+
+            <h2>4. 订阅服务</h2>
+            <p>FocusBee 提供可选的 Premium 订阅，通过 Apple 的 App 内购买系统处理。所有支付信息由 Apple 直接管理，我们无法访问您的支付信息。</p>
+
+            <h2>5. 儿童隐私</h2>
+            <p>FocusBee 不会有意收集任何 13 岁以下儿童的个人信息。由于我们不收集任何个人信息，本应用可安全供所有年龄段使用。</p>
+
+            <h2>6. 隐私政策变更</h2>
+            <p>我们可能会不时更新本隐私政策。重大变更时，我们会在应用内通知。继续使用本应用即表示您接受修改后的政策。</p>
+
+            <h2>7. 联系我们</h2>
+            <p>如果您对本隐私政策有任何疑问，请联系：</p>
+            <ul>
+                <li>Email: <a href="mailto:douglaswan.dev@gmail.com">douglaswan.dev@gmail.com</a></li>
+            </ul>
+        </div>
+
+        <!-- English -->
+        <div id="lang-en" class="section">
+            <p class="date">Last Updated: March 18, 2026 | Effective Date: March 18, 2026</p>
+
+            <h2>1. Introduction</h2>
+            <p>Welcome to FocusBee (the "App"). We take your privacy and personal information protection very seriously. This Privacy Policy is designed to help you understand how we collect, use, store, and protect your information.</p>
+            <p><strong>Developer:</strong> Douglas Wan (douglaswan.dev@gmail.com)</p>
+
+            <h2>2. Information Collection</h2>
+
+            <h3>2.1 Locally Stored Data</h3>
+            <p>FocusBee stores the following data locally on your device:</p>
+            <ul>
+                <li><strong>Focus Records:</strong> Timestamps, durations, and completion status of Pomodoro sessions</li>
+                <li><strong>Habit Data:</strong> Your habit goals and daily completion records</li>
+                <li><strong>App Settings:</strong> Timer duration preferences, ambient sound configuration, language selection, etc.</li>
+                <li><strong>Task Data:</strong> To-do tasks you create within the app</li>
+            </ul>
+
+            <h3>2.2 HealthKit Data</h3>
+            <ul>
+                <li>With your permission, FocusBee records focus time as Mindful Minutes in Apple Health</li>
+                <li>HealthKit data is <strong>processed only locally on your device</strong> and is never uploaded to any server</li>
+                <li>You can revoke HealthKit access at any time through system settings</li>
+            </ul>
+
+            <h3>2.3 Information We Do NOT Collect</h3>
+            <div class="highlight">
+                <p><strong>FocusBee does not collect, store, or transmit any personal user data to our servers.</strong></p>
+            </div>
+            <ul>
+                <li class="no-collect">&#10006; We do not collect your name, phone number, or email</li>
+                <li class="no-collect">&#10006; We do not collect device identifiers (IDFA/IDFV)</li>
+                <li class="no-collect">&#10006; We do not track user behavior or usage analytics</li>
+                <li class="no-collect">&#10006; We do not use any third-party analytics or advertising SDKs</li>
+                <li class="no-collect">&#10006; We do not share any data with third parties</li>
+            </ul>
+
+            <h2>3. Data Storage & Security</h2>
+            <p>All data is stored locally on your device, secured by iOS system sandboxing and data protection mechanisms. We do not operate any servers to store your data.</p>
+
+            <h2>4. Subscription Services</h2>
+            <p>FocusBee offers an optional Premium subscription, processed through Apple's In-App Purchase system. All payment information is managed directly by Apple, and we have no access to your payment details.</p>
+
+            <h2>5. Children's Privacy</h2>
+            <p>FocusBee does not knowingly collect personal information from children under 13. Since we do not collect any personal information, the App is safe for use by all age groups.</p>
+
+            <h2>6. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. For significant changes, we will notify you within the App. Continued use of the App constitutes acceptance of the modified policy.</p>
+
+            <h2>7. Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy, please contact:</p>
+            <ul>
+                <li>Email: <a href="mailto:douglaswan.dev@gmail.com">douglaswan.dev@gmail.com</a></li>
+            </ul>
+        </div>
+
+        <!-- Japanese -->
+        <div id="lang-ja" class="section">
+            <p class="date">最終更新日：2026年3月18日 | 発効日：2026年3月18日</p>
+
+            <h2>1. はじめに</h2>
+            <p>FocusBee（以下「本アプリ」）をご利用いただきありがとうございます。当社はお客様のプライバシーと個人情報の保護を非常に重視しています。本プライバシーポリシーは、当社がお客様の情報をどのように収集、使用、保存、保護するかをご理解いただくためのものです。</p>
+            <p><strong>開発者：</strong>Douglas Wan（douglaswan.dev@gmail.com）</p>
+
+            <h2>2. 情報の収集</h2>
+
+            <h3>2.1 ローカルに保存されるデータ</h3>
+            <p>FocusBeeはお客様のデバイスに以下のデータをローカル保存します：</p>
+            <ul>
+                <li><strong>集中記録：</strong>ポモドーロセッションのタイムスタンプ、時間、完了状態</li>
+                <li><strong>習慣データ：</strong>設定した習慣目標と毎日の達成記録</li>
+                <li><strong>アプリ設定：</strong>タイマー時間の設定、環境音の構成、言語選択など</li>
+                <li><strong>タスクデータ：</strong>アプリ内で作成したToDoタスク</li>
+            </ul>
+
+            <h3>2.2 HealthKitデータ</h3>
+            <ul>
+                <li>お客様の許可のもと、FocusBeeは集中時間をAppleヘルスのマインドフル時間として記録します</li>
+                <li>HealthKitデータは<strong>デバイス上でのみローカル処理</strong>され、サーバーにアップロードされることはありません</li>
+                <li>システム設定からいつでもHealthKitへのアクセスを取り消すことができます</li>
+            </ul>
+
+            <h3>2.3 収集しない情報</h3>
+            <div class="highlight">
+                <p><strong>FocusBeeは、いかなるユーザーの個人データも当社のサーバーに収集、保存、送信しません。</strong></p>
+            </div>
+            <ul>
+                <li class="no-collect">&#10006; お客様の氏名、電話番号、メールアドレスを収集しません</li>
+                <li class="no-collect">&#10006; デバイス固有識別子（IDFA/IDFV）を収集しません</li>
+                <li class="no-collect">&#10006; ユーザー行動や使用状況の分析を追跡しません</li>
+                <li class="no-collect">&#10006; サードパーティの分析・広告SDKを使用しません</li>
+                <li class="no-collect">&#10006; いかなるデータも第三者と共有しません</li>
+            </ul>
+
+            <h2>3. データの保存とセキュリティ</h2>
+            <p>すべてのデータはお客様のデバイスにローカル保存され、iOSシステムのサンドボックスとデータ保護メカニズムで保護されています。当社はお客様のデータを保存するサーバーを運営していません。</p>
+
+            <h2>4. サブスクリプションサービス</h2>
+            <p>FocusBeeは、Appleのアプリ内課金システムを通じてオプションのPremiumサブスクリプションを提供しています。すべての支払い情報はAppleが直接管理しており、当社はお客様の支払い情報にアクセスできません。</p>
+
+            <h2>5. お子様のプライバシー</h2>
+            <p>FocusBeeは13歳未満のお子様から意図的に個人情報を収集することはありません。当社はいかなる個人情報も収集しないため、本アプリはすべての年齢層が安全にご利用いただけます。</p>
+
+            <h2>6. ポリシーの変更</h2>
+            <p>当社は本プライバシーポリシーを随時更新する場合があります。重要な変更がある場合はアプリ内でお知らせします。本アプリの継続的な使用は、変更されたポリシーへの同意とみなされます。</p>
+
+            <h2>7. お問い合わせ</h2>
+            <p>本プライバシーポリシーに関するご質問は、以下までお問い合わせください：</p>
+            <ul>
+                <li>Email: <a href="mailto:douglaswan.dev@gmail.com">douglaswan.dev@gmail.com</a></li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><a href="index.html">Home</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Use</a> &nbsp;|&nbsp; <a href="support.html">Support</a> &nbsp;|&nbsp; <a href="mailto:douglaswan.dev@gmail.com">Contact</a></p>
+            <p style="margin-top: 12px;">&copy; 2026 FocusBee. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.lang-switch a').forEach(a => a.classList.remove('active'));
+            document.getElementById('lang-' + lang).classList.add('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+            localStorage.setItem('fb-lang', lang);
+        }
+        (function() {
+            var saved = localStorage.getItem('fb-lang');
+            if (saved && document.getElementById('lang-' + saved)) { switchLang(saved); return; }
+            var b = (navigator.language || '').toLowerCase();
+            if (b.startsWith('zh')) switchLang('zh');
+            else if (b.startsWith('ja')) switchLang('ja');
+            else switchLang('en');
+        })();
+    </script>
+</body>
+</html>

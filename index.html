@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusBee - Pomodoro Timer & Ambient Sounds</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+            color: #1d1d1f; background: #000;
+        }
+        .lang-bar {
+            position: fixed; top: 16px; right: 16px; z-index: 100;
+            display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 200px;
+        }
+        .lang-bar a {
+            color: #fff; text-decoration: none; padding: 5px 12px;
+            border: 1px solid rgba(255,255,255,0.3); border-radius: 20px;
+            font-size: 12px; cursor: pointer; transition: all 0.2s;
+            backdrop-filter: blur(10px); background: rgba(0,0,0,0.3);
+        }
+        .lang-bar a:hover, .lang-bar a.active {
+            background: rgba(255,255,255,0.2); border-color: #fff;
+        }
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center; padding: 60px 24px;
+            background: radial-gradient(ellipse at 30% 50%, rgba(245,166,35,0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 50%, rgba(245,166,35,0.08) 0%, transparent 50%),
+                        linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+        }
+        .logo {
+            width: 120px; height: 120px;
+            background: linear-gradient(135deg, #F5A623 0%, #E8912D 50%, #D4790A 100%);
+            border-radius: 28px; display: flex; align-items: center; justify-content: center;
+            font-size: 56px; margin-bottom: 32px; box-shadow: 0 0 60px rgba(245,166,35,0.3);
+        }
+        .hero h1 { font-size: 56px; font-weight: 700; color: #fff; letter-spacing: -0.02em; margin-bottom: 12px; }
+        .hero .subtitle { font-size: 24px; color: rgba(255,255,255,0.6); font-weight: 400; margin-bottom: 48px; }
+        .badge-placeholder {
+            display: inline-block; padding: 14px 32px; background: #fff; color: #000;
+            border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; transition: transform 0.2s;
+        }
+        .badge-placeholder:hover { transform: scale(1.05); }
+        .features { background: #f5f5f7; padding: 80px 24px; }
+        .features-grid {
+            max-width: 960px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px;
+        }
+        .features h2 { text-align: center; font-size: 40px; font-weight: 700; margin-bottom: 48px; color: #1d1d1f; }
+        .feature-card { background: #fff; border-radius: 20px; padding: 32px; text-align: center; }
+        .feature-icon { font-size: 48px; margin-bottom: 16px; }
+        .feature-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; color: #1d1d1f; }
+        .feature-card p { font-size: 15px; color: #6e6e73; line-height: 1.5; }
+        .privacy-banner { background: #1d1d1f; padding: 60px 24px; text-align: center; }
+        .privacy-banner h2 { font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+        .privacy-banner p { font-size: 17px; color: rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto 24px; line-height: 1.6; }
+        .privacy-items { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 24px; }
+        .privacy-item { color: #F5A623; font-size: 15px; font-weight: 500; }
+        footer { background: #000; color: rgba(255,255,255,0.4); text-align: center; padding: 32px 24px; font-size: 13px; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+        footer a:hover { color: #F5A623; }
+        .footer-links { margin-bottom: 12px; }
+        .footer-links a, .footer-links span { margin: 0 10px; }
+        [data-lang] { display: none; }
+        [data-lang].active { display: unset; }
+        h2[data-lang].active, p[data-lang].active { display: block; }
+        span[data-lang].active { display: inline; }
+        div.features-grid[data-lang].active { display: grid; }
+        div.privacy-items[data-lang].active { display: flex; }
+        a[data-lang].active { display: inline-block; }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 36px; } .hero .subtitle { font-size: 18px; }
+            .features h2 { font-size: 28px; } .privacy-items { gap: 20px; }
+            .lang-bar { top: 8px; right: 8px; max-width: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-bar">
+        <a onclick="switchLang('zh')" id="btn-zh">中文</a>
+        <a onclick="switchLang('en')" id="btn-en">EN</a>
+        <a onclick="switchLang('ja')" id="btn-ja">日本語</a>
+    </div>
+
+    <section class="hero">
+        <div class="logo">🐝</div>
+        <h1>FocusBee</h1>
+        <p class="subtitle" data-lang="zh">番茄钟 + 环境音 + 习惯追踪，专注从此不同</p>
+        <p class="subtitle" data-lang="en">Pomodoro Timer + Ambient Sounds + Habit Tracking</p>
+        <p class="subtitle" data-lang="ja">ポモドーロタイマー + 環境音 + 習慣トラッキング</p>
+
+        <a href="https://apps.apple.com/app/id6759783138" class="badge-placeholder" data-lang="zh">在 App Store 下载</a>
+        <a href="https://apps.apple.com/app/id6759783138" class="badge-placeholder" data-lang="en">Download on the App Store</a>
+        <a href="https://apps.apple.com/app/id6759783138" class="badge-placeholder" data-lang="ja">App Store でダウンロード</a>
+    </section>
+
+    <section class="features">
+        <h2 data-lang="zh">功能特性</h2>
+        <h2 data-lang="en">Features</h2>
+        <h2 data-lang="ja">機能</h2>
+
+        <!-- zh -->
+        <div class="features-grid" data-lang="zh">
+            <div class="feature-card"><div class="feature-icon">🍅</div><h3>番茄钟计时器</h3><p>经典番茄工作法，自定义专注/休息时长，4 轮循环后自动进入长休息。保持高效节奏，一整天充满动力。</p></div>
+            <div class="feature-card"><div class="feature-icon">🎵</div><h3>12 种环境音混合</h3><p>雨声、雷声、咖啡馆、森林、海浪、壁炉、鸟鸣、风声、蟋蟀、溪流、火车、白噪声——自由混合，打造你的专属专注音景。</p></div>
+            <div class="feature-card"><div class="feature-icon">✅</div><h3>习惯追踪</h3><p>设定每日习惯目标并追踪完成情况，建立持续的正向循环。结合番茄钟统计，全面了解你的效率模式。</p></div>
+            <div class="feature-card"><div class="feature-icon">📱</div><h3>Live Activity</h3><p>锁屏和灵动岛实时显示计时器状态，无需打开 App 也能随时掌握专注进度。</p></div>
+            <div class="feature-card"><div class="feature-icon">❤️</div><h3>HealthKit 集成</h3><p>将专注时间记录为正念时段，同步到 Apple 健康。让你的专注习惯成为健康数据的一部分。</p></div>
+            <div class="feature-card"><div class="feature-icon">📊</div><h3>数据统计</h3><p>日、周、月专注时长统计图表，追踪你的专注趋势。任务管理和呼吸练习一应俱全。</p></div>
+        </div>
+        <!-- en -->
+        <div class="features-grid" data-lang="en">
+            <div class="feature-card"><div class="feature-icon">🍅</div><h3>Pomodoro Timer</h3><p>Classic Pomodoro technique with customizable focus/break durations. Auto long break after 4 cycles. Stay in rhythm all day long.</p></div>
+            <div class="feature-card"><div class="feature-icon">🎵</div><h3>12 Ambient Sounds</h3><p>Rain, Thunder, Cafe, Forest, Ocean, Fireplace, Birds, Wind, Crickets, Stream, Train, White Noise — mix and match to create your perfect focus soundscape.</p></div>
+            <div class="feature-card"><div class="feature-icon">✅</div><h3>Habit Tracking</h3><p>Set daily habit goals and track completion. Build positive routines alongside your Pomodoro stats for a complete productivity picture.</p></div>
+            <div class="feature-card"><div class="feature-icon">📱</div><h3>Live Activity</h3><p>Real-time timer status on Lock Screen and Dynamic Island. Track your focus progress without opening the app.</p></div>
+            <div class="feature-card"><div class="feature-icon">❤️</div><h3>HealthKit Integration</h3><p>Log focus sessions as mindful minutes in Apple Health. Make your concentration habits part of your wellness data.</p></div>
+            <div class="feature-card"><div class="feature-icon">📊</div><h3>Statistics</h3><p>Daily, weekly, and monthly focus time charts. Track your productivity trends with task management and breathing exercises built in.</p></div>
+        </div>
+        <!-- ja -->
+        <div class="features-grid" data-lang="ja">
+            <div class="feature-card"><div class="feature-icon">🍅</div><h3>ポモドーロタイマー</h3><p>集中・休憩時間をカスタマイズできるクラシックなポモドーロテクニック。4サイクル後に自動ロングブレイク。一日中リズムを保てます。</p></div>
+            <div class="feature-card"><div class="feature-icon">🎵</div><h3>12種類の環境音</h3><p>雨、雷、カフェ、森林、海、暖炉、鳥のさえずり、風、コオロギ、小川、電車、ホワイトノイズ——自由にミックスして理想の集中サウンドを作りましょう。</p></div>
+            <div class="feature-card"><div class="feature-icon">✅</div><h3>習慣トラッキング</h3><p>毎日の習慣目標を設定し達成状況を追跡。ポモドーロ統計と組み合わせて、生産性の全体像を把握できます。</p></div>
+            <div class="feature-card"><div class="feature-icon">📱</div><h3>Live Activity</h3><p>ロック画面とDynamic Islandでタイマーの状態をリアルタイム表示。アプリを開かずに集中の進捗を確認できます。</p></div>
+            <div class="feature-card"><div class="feature-icon">❤️</div><h3>HealthKit連携</h3><p>集中セッションをAppleヘルスのマインドフル時間として記録。集中習慣を健康データの一部にしましょう。</p></div>
+            <div class="feature-card"><div class="feature-icon">📊</div><h3>統計データ</h3><p>日次・週次・月次の集中時間チャート。タスク管理や呼吸エクササイズも内蔵した生産性トラッキング。</p></div>
+        </div>
+    </section>
+
+    <section class="privacy-banner">
+        <h2 data-lang="zh">隐私至上</h2><h2 data-lang="en">Privacy First</h2>
+        <h2 data-lang="ja">プライバシー最優先</h2>
+
+        <p data-lang="zh">所有数据留在你的设备上。无需账号、无追踪、无广告。你的专注习惯只属于你自己。</p>
+        <p data-lang="en">All data stays on your device. No accounts, no tracking, no ads. Your focus habits are nobody's business but yours.</p>
+        <p data-lang="ja">すべてのデータはデバイスに保存。アカウント不要、追跡なし、広告なし。あなたの集中習慣はあなただけのもの。</p>
+
+        <div class="privacy-items" data-lang="zh"><span class="privacy-item">&#10003; 不收集数据</span><span class="privacy-item">&#10003; 无第三方 SDK</span><span class="privacy-item">&#10003; 零广告</span><span class="privacy-item">&#10003; 完全离线</span></div>
+        <div class="privacy-items" data-lang="en"><span class="privacy-item">&#10003; No data collection</span><span class="privacy-item">&#10003; No third-party SDKs</span><span class="privacy-item">&#10003; No ads</span><span class="privacy-item">&#10003; Fully offline</span></div>
+        <div class="privacy-items" data-lang="ja"><span class="privacy-item">&#10003; データ収集なし</span><span class="privacy-item">&#10003; サードパーティSDKなし</span><span class="privacy-item">&#10003; 広告なし</span><span class="privacy-item">&#10003; 完全オフライン</span></div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy Policy</span><span data-lang="ja">プライバシーポリシー</span></a>
+            <a href="support.html"><span data-lang="zh">支持</span><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
+            <a href="terms.html"><span data-lang="zh">使用条款</span><span data-lang="en">Terms of Use</span><span data-lang="ja">利用規約</span></a>
+            <a href="mailto:douglaswan.dev@gmail.com"><span data-lang="zh">联系我们</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span></a>
+        </div>
+        <p>&copy; 2026 FocusBee. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('[data-lang]').forEach(function(el) { el.classList.remove('active'); });
+            document.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) { el.classList.add('active'); });
+            document.querySelectorAll('.lang-bar a').forEach(function(a) { a.classList.remove('active'); });
+            document.getElementById('btn-' + lang).classList.add('active');
+            localStorage.setItem('fb-lang', lang);
+        }
+        (function() {
+            var langs = ['zh','en','ja'];
+            var saved = localStorage.getItem('fb-lang');
+            if (saved && langs.indexOf(saved) !== -1) { switchLang(saved); return; }
+            var b = (navigator.language || '').toLowerCase();
+            if (b.startsWith('zh')) switchLang('zh');
+            else if (b.startsWith('ja')) switchLang('ja');
+            else switchLang('en');
+        })();
+    </script>
+</body>
+</html>
